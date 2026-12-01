@@ -68,7 +68,6 @@ jobs:
       - name: pre-checkout setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf upgrade -q -y
           dnf install -q -y \
             ca-certificates \
             curl-minimal \
@@ -81,8 +80,6 @@ jobs:
             lttng-ust \
             tar \
             zlib
-          dnf clean all
-          rm -rf /var/cache/yum
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -117,7 +114,6 @@ jobs:
     steps:
       - name: pre-checkout setup
         run: |
-          apk upgrade -q --no-cache || (sleep 15; apk upgrade -q --no-cache)
           (apk add -q --no-cache \
             bash \
             ca-certificates \
@@ -183,9 +179,6 @@ jobs:
             lttng-ust \
             tar \
             zlib
-          rm -rf \
-            /var/cache/pacman/pkg/* \
-            /var/lib/pacman/sync/*
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -221,7 +214,6 @@ jobs:
       - name: pre-checkout setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf upgrade -q -y
           dnf install -q -y \
             ca-certificates \
             curl \
@@ -234,8 +226,6 @@ jobs:
             lttng-ust \
             tar \
             zlib
-          dnf clean all
-          rm -rf /var/cache/yum
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -302,8 +292,6 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -314,8 +302,6 @@ jobs:
             liblttng-ust1t64 \
             tar \
             zlib1g
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -358,8 +344,6 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -370,8 +354,6 @@ jobs:
             liblttng-ust1t64 \
             tar \
             zlib1g
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
