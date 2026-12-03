@@ -39,7 +39,7 @@ module(
     version = "2.1.0",
 )
 
-bazel_dep(name = "bazel_lib", version = "3.8.0")
+bazel_dep(name = "bazel_lib", version = "3.9.0")
 bazel_dep(name = "rules_dotnet", version = "0.23.0")
 
 dotnet = use_extension("@rules_dotnet//dotnet:extensions.bzl", "dotnet")
