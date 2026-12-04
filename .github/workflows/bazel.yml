@@ -63,7 +63,6 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf upgrade -q -y
           dnf install -q -y \
             ca-certificates \
             curl-minimal \
@@ -77,8 +76,6 @@ jobs:
             lttng-ust \
             tar \
             zlib
-          dnf clean all
-          rm -rf /var/cache/yum
           curl --retry 4 --retry-delay 15 -sSLo /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -132,9 +129,6 @@ jobs:
             tar \
             which \
             zlib
-          rm -rf \
-            /var/cache/pacman/pkg/* \
-            /var/lib/pacman/sync/*
           curl --retry 4 --retry-delay 15 -sSLo /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -176,7 +170,6 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf upgrade -q -y
           dnf install -q -y \
             ca-certificates \
             curl \
@@ -192,8 +185,6 @@ jobs:
             tar \
             which \
             zlib
-            dnf clean all
-          rm -rf /var/cache/yum
           curl --retry 4 --retry-delay 15 -sSLo /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -278,8 +269,6 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -292,8 +281,6 @@ jobs:
             python-is-python3 \
             tar \
             zlib1g
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
           curl --retry 4 --retry-delay 15 -sSLO \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-amd64.deb
           dpkg -i bazelisk-amd64.deb
@@ -339,8 +326,6 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -353,8 +338,6 @@ jobs:
             python-is-python3 \
             tar \
             zlib1g
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
           curl --retry 4 --retry-delay 15 -sSLO \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-arm64.deb
           dpkg -i bazelisk-arm64.deb
