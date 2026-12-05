@@ -54,7 +54,6 @@ RUN export DEBIAN_FRONTEND=noninteractive \
   && apt-get install --no-install-recommends -o Dpkg::Use-Pty=0 -qy \
     ca-certificates \
     cmake \
-    cmake-format \
     codespell \
     curl \
     dirmngr \
