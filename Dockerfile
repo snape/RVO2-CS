@@ -64,7 +64,6 @@ RUN export DEBIAN_FRONTEND=noninteractive \
     git \
     gnupg \
     graphviz \
-    jsonlint \
     libicu78 \
     make \
     markdownlint \
