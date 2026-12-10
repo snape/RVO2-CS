@@ -35,7 +35,10 @@
 #
 
 if(BUILD_TESTING)
-  # cmake-lint: disable=E1120
-  include_external_msproject(Blocks Blocks.csproj
-    GUID 10EAB31F-A2BC-4A12-9789-FD2646B1EB0A RVOCS)
+  include_external_msproject(
+    Blocks
+    Blocks.csproj
+    GUID 10EAB31F-A2BC-4A12-9789-FD2646B1EB0A
+    RVOCS
+  )
 endif()
