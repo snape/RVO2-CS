@@ -43,7 +43,7 @@ bazel_dep(name = "bazel_lib", version = "3.9.0")
 bazel_dep(name = "rules_dotnet", version = "0.23.0")
 
 dotnet = use_extension("@rules_dotnet//dotnet:extensions.bzl", "dotnet")
-dotnet.toolchain(dotnet_version = "11.0.100")
+dotnet.toolchain(dotnet_version = "11.0.101")
 use_repo(dotnet, "dotnet_toolchains")
 
 register_toolchains("@dotnet_toolchains//:all")
