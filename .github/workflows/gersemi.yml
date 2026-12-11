@@ -53,7 +53,7 @@ on:  # yamllint disable-line rule:truthy
       - .gersemirc
       - .github/workflows/gersemi.yml
   schedule:
-    - cron: '00 8 * * *'
+    - cron: '47 19 * * *'
 
 permissions:
   contents: read
