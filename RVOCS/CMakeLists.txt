@@ -34,5 +34,8 @@
 # <https://gamma.cs.unc.edu/RVO2/>
 #
 
-include_external_msproject(RVOCS RVOCS.csproj
-  GUID 16285A26-6292-406E-9426-65BB5A017CB3)
+include_external_msproject(
+  RVOCS
+  RVOCS.csproj
+  GUID 16285A26-6292-406E-9426-65BB5A017CB3
+)

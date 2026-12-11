@@ -35,7 +35,10 @@
 #
 
 if(BUILD_TESTING)
-  # cmake-lint: disable=E1120
-  include_external_msproject(Circle Circle.csproj
-    GUID 3F41A6E2-0894-4A65-8026-3EF310187663 RVOCS)
+  include_external_msproject(
+    Circle
+    Circle.csproj
+    GUID 3F41A6E2-0894-4A65-8026-3EF310187663
+    RVOCS
+  )
 endif()

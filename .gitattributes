@@ -63,6 +63,7 @@
 .bazelversion        text whitespace-4
 .dockerignore        text whitespace-2
 .editorconfig        text whitespace-2
+.gersemirc           text whitespace-2
 .gitattributes       text export-ignore whitespace-2
 .gitignore           text export-ignore whitespace-2
 .zenodo.json         export-ignore linguist-documentation
