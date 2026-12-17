@@ -44,7 +44,9 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.csproj'
       - '**/*.slnx'
       - global.json
+      - .codecov.yml
       - .github/workflows/coverage.yml
+      - codecov.yml
   pull_request:
     branches:
       - main
@@ -53,7 +55,9 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.csproj'
       - '**/*.slnx'
       - global.json
+      - .codecov.yml
       - .github/workflows/coverage.yml
+      - codecov.yml
   schedule:
     - cron: '0 18 * * *'
 
