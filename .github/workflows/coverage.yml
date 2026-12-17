@@ -1,0 +1,142 @@
+#
+# coverage.yml
+# RVO2 Library C#
+#
+# SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Please send all bug reports to <geom@cs.unc.edu>.
+#
+# The authors may be contacted via:
+#
+# Jur van den Berg, Stephen J. Guy, Jamie Snape, Ming C. Lin, Dinesh Manocha
+# Dept. of Computer Science
+# 201 S. Columbia St.
+# Frederick P. Brooks, Jr. Computer Science Bldg.
+# Chapel Hill, N.C. 27599-3175
+# United States of America
+#
+# <https://gamma.cs.unc.edu/RVO2/>
+#
+
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+---
+name: coverage
+
+on:  # yamllint disable-line rule:truthy
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.cs'
+      - '**/*.csproj'
+      - '**/*.slnx'
+      - global.json
+      - .github/workflows/coverage.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**/*.cs'
+      - '**/*.csproj'
+      - '**/*.slnx'
+      - global.json
+      - .github/workflows/coverage.yml
+  schedule:
+    - cron: '0 18 * * *'
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  coverage:
+    name: coverage
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 30
+    steps:
+      - name: pre-checkout setup
+        run: |
+          apt-get -qq -o APT::Acquire::Retries=4 update \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
+          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+              --no-install-recommends install \
+            ca-certificates \
+            curl \
+            gawk \
+            git \
+            gpg \
+            gzip \
+            libicu78 \
+            liblttng-ust1t64 \
+            libxml2-16 \
+            tar \
+            zlib1g
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        shell: bash
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: post-checkout setup
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+      - name: cache nuget
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-${{ runner.arch }}-nuget-${{ hashFiles('**/*.csproj', 'global.json') }}  # yamllint disable-line rule:line-length
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-nuget-
+      - name: build
+        run: dotnet build --configuration Debug --nologo RVOCS.slnx
+        shell: bash
+      - name: coverage
+        run: |
+          dotnet tool install --global dotnet-coverage
+          export PATH="${PATH}:${HOME}/.dotnet/tools"
+          dotnet-coverage collect -f cobertura -o blocks.coverage.xml \
+            "dotnet run --configuration Debug --no-build --project Blocks/Blocks.csproj"
+          dotnet-coverage collect -f cobertura -o circle.coverage.xml \
+            "dotnet run --configuration Debug --no-build --project Circle/Circle.csproj"
+          dotnet-coverage merge -f cobertura -o coverage.xml \
+            blocks.coverage.xml circle.coverage.xml
+        shell: bash
+      - name: upload
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: upload to codecov
+        if: >-
+          github.event_name == 'push' ||
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: codecov/codecov-action@v7.1.1
+        with:
+          disable_search: true
+          fail_ci_if_error: true
+          files: coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
