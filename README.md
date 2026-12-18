@@ -82,7 +82,7 @@ simulation is fully accessible and manipulable during runtime.
 
 ![Bazel](https://github.com/snape/RVO2-CS/actions/workflows/bazel.yml/badge.svg?branch=main)
 ![.NET](https://github.com/snape/RVO2-CS/actions/workflows/dotnet.yml/badge.svg?branch=main)
-[![Codecov](https://codecov.io/gh/snape/RVO2-CS/graph/badge.svg)](https://codecov.io/gh/snape/RVO2-CS)
+[![Codecov](https://codecov.io/gh/snape/RVO2-CS/graph/badge.svg?branch=main)](https://codecov.io/gh/snape/RVO2-CS)
 
 <!-- REUSE-IgnoreStart -->
 SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill  
