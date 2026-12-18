@@ -95,7 +95,7 @@ jobs:
       - name: pre-checkout setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             curl-minimal \
             findutils \
@@ -106,7 +106,18 @@ jobs:
             libicu \
             lttng-ust \
             tar \
-            zlib
+            zlib) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            curl-minimal \
+            findutils \
+            gawk \
+            git \
+            glibc-langpack-en \
+            gzip \
+            libicu \
+            lttng-ust \
+            tar \
+            zlib)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -241,7 +252,7 @@ jobs:
       - name: pre-checkout setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             curl \
             findutils \
@@ -252,7 +263,18 @@ jobs:
             libicu \
             lttng-ust \
             tar \
-            zlib
+            zlib) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            curl \
+            findutils \
+            gawk \
+            git \
+            glibc-langpack-en \
+            gzip \
+            libicu \
+            lttng-ust \
+            tar \
+            zlib)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1

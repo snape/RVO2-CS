@@ -102,7 +102,7 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             curl-minimal \
             findutils \
@@ -114,7 +114,19 @@ jobs:
             libicu \
             lttng-ust \
             tar \
-            zlib
+            zlib) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            curl-minimal \
+            findutils \
+            gawk \
+            git \
+            gcc \
+            glibc-langpack-en \
+            gzip \
+            libicu \
+            lttng-ust \
+            tar \
+            zlib)
           curl --retry 4 --retry-delay 15 -sSLo /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -213,7 +225,7 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             curl \
             findutils \
@@ -227,7 +239,21 @@ jobs:
             python3 \
             tar \
             which \
-            zlib
+            zlib) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            curl \
+            findutils \
+            gawk \
+            gcc \
+            git \
+            glibc-langpack-en \
+            gzip \
+            libicu \
+            lttng-ust \
+            python3 \
+            tar \
+            which \
+            zlib)
           curl --retry 4 --retry-delay 15 -sSLo /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
