@@ -81,7 +81,8 @@ on:  # yamllint disable-line rule:truthy
       - gradlew
       - gradlew.bat
   schedule:
-    - cron: '7 16 * * *'
+    - cron: '7 16 * * 0,2,5'
+    - cron: '7 16 * * 1,3,4,6'
 
 permissions:
   contents: read
@@ -101,7 +102,7 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          dnf install -q -y --setopt=retries=4 \
             ca-certificates \
             curl-minimal \
             findutils \
@@ -212,7 +213,7 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          dnf install -q -y --setopt=retries=4 \
             ca-certificates \
             curl \
             findutils \
@@ -262,15 +263,18 @@ jobs:
 
   bazel-macos:
     name: bazel macos arm64
+    if: github.event_name != 'schedule' || github.event.schedule == '7 16 * * 0,2,5'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: pre-checkout setup
         run: |
           brew update -q || (sleep 15; brew update -q)
-          brew install -q \
+          (brew install -q \
             bazelisk \
-            git
+            git) || (sleep 15; brew install -q \
+            bazelisk \
+            git)
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_NO_ANALYTICS: 1
