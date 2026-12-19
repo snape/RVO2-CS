@@ -207,7 +207,7 @@ jobs:
     steps:
       - name: pre-checkout setup
         run: |
-          pacman --needed --noconfirm --noprogressbar -S -u -y \
+          (pacman --needed --noconfirm --noprogressbar -S -u -y \
             ca-certificates \
             curl \
             gawk \
@@ -216,7 +216,18 @@ jobs:
             icu \
             lttng-ust \
             tar \
-            zlib
+            zlib) \
+            || (sleep 15; pacman --needed --noconfirm \
+                --noprogressbar -S -u -y \
+            ca-certificates \
+            curl \
+            gawk \
+            git \
+            gzip \
+            icu \
+            lttng-ust \
+            tar \
+            zlib)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -341,7 +352,7 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -351,7 +362,18 @@ jobs:
             libicu78 \
             liblttng-ust1t64 \
             tar \
-            zlib1g
+            zlib1g) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            curl \
+            gawk \
+            git \
+            gzip \
+            libicu78 \
+            liblttng-ust1t64 \
+            tar \
+            zlib1g)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -393,7 +415,7 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -403,7 +425,18 @@ jobs:
             libicu78 \
             liblttng-ust1t64 \
             tar \
-            zlib1g
+            zlib1g) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            curl \
+            gawk \
+            git \
+            gzip \
+            libicu78 \
+            liblttng-ust1t64 \
+            tar \
+            zlib1g)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
