@@ -169,7 +169,7 @@ jobs:
       - name: pre-checkout setup
         id: setup
         run: |
-          pacman --needed --noconfirm --noprogressbar -S -u -y \
+          (pacman --needed --noconfirm --noprogressbar -S -u -y \
             ca-certificates \
             curl \
             gawk \
@@ -181,7 +181,21 @@ jobs:
             python \
             tar \
             which \
-            zlib
+            zlib) \
+            || (sleep 15; pacman --needed --noconfirm \
+                --noprogressbar -S -u -y \
+            ca-certificates \
+            curl \
+            gawk \
+            gcc \
+            git \
+            gzip \
+            icu \
+            lttng-ust \
+            python \
+            tar \
+            which \
+            zlib)
           curl --retry 4 --retry-delay 15 -sSLo /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -344,7 +358,7 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -356,7 +370,20 @@ jobs:
             liblttng-ust1t64 \
             python-is-python3 \
             tar \
-            zlib1g
+            zlib1g) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            curl \
+            gawk \
+            gcc \
+            git \
+            gzip \
+            libicu78 \
+            liblttng-ust1t64 \
+            python-is-python3 \
+            tar \
+            zlib1g)
           curl --retry 4 --retry-delay 15 -sSLO \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-amd64.deb
           dpkg -i bazelisk-amd64.deb
@@ -403,7 +430,7 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -415,7 +442,20 @@ jobs:
             liblttng-ust1t64 \
             python-is-python3 \
             tar \
-            zlib1g
+            zlib1g) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            curl \
+            gawk \
+            gcc \
+            git \
+            gzip \
+            libicu78 \
+            liblttng-ust1t64 \
+            python-is-python3 \
+            tar \
+            zlib1g)
           curl --retry 4 --retry-delay 15 -sSLO \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-arm64.deb
           dpkg -i bazelisk-arm64.deb
@@ -565,6 +605,8 @@ jobs:
                 $bazeliskTmp = "$bazeliskExe.tmp"
                 New-Item -ItemType Directory -Force -Path $bazeliskDir | Out-Null
                 Invoke-WebRequest `
+                  -MaximumRetryCount 4 `
+                  -RetryIntervalSec 15 `
                   -OutFile $bazeliskTmp `
                   -Uri `
                   https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-windows-arm64.exe

@@ -82,7 +82,7 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
@@ -94,7 +94,20 @@ jobs:
             liblttng-ust1t64 \
             libxml2-16 \
             tar \
-            zlib1g
+            zlib1g) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            curl \
+            gawk \
+            git \
+            gpg \
+            gzip \
+            libicu78 \
+            liblttng-ust1t64 \
+            libxml2-16 \
+            tar \
+            zlib1g)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -118,7 +131,8 @@ jobs:
         shell: bash
       - name: coverage
         run: |
-          dotnet tool install --global dotnet-coverage
+          dotnet tool install --global dotnet-coverage \
+            || (sleep 15; dotnet tool install --global dotnet-coverage)
           export PATH="${PATH}:${HOME}/.dotnet/tools"
           dotnet-coverage collect -f cobertura -o blocks.coverage.xml \
             "dotnet run --configuration Debug --no-build --project Blocks/Blocks.csproj"
