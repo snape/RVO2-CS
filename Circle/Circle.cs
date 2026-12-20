@@ -44,10 +44,10 @@ using System.Collections.Generic;
 
 namespace RVO
 {
-    class Circle
+    sealed class Circle
     {
         /* Store the goals of the agents. */
-        readonly IList<Vector2> goals;
+        readonly List<Vector2> goals;
 
         Circle()
         {
@@ -79,7 +79,7 @@ namespace RVO
         }
 
 #if RVOCS_OUTPUT_TIME_AND_POSITIONS
-        void updateVisualization()
+        static void updateVisualization()
         {
             /* Output the current global time. */
             Console.Write(Simulator.Instance.GlobalTime);
@@ -138,7 +138,7 @@ namespace RVO
             do
             {
 #if RVOCS_OUTPUT_TIME_AND_POSITIONS
-                circle.updateVisualization();
+                updateVisualization();
 #endif
                 circle.setPreferredVelocities();
                 Simulator.Instance.DoStep();

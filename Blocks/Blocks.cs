@@ -46,10 +46,10 @@ using System.Collections.Generic;
 
 namespace RVO
 {
-    class Blocks
+    sealed class Blocks
     {
         /* Store the goals of the agents. */
-        readonly IList<Vector2> goals;
+        readonly List<Vector2> goals;
 
         /** Random number generator. */
         readonly Random random;
@@ -146,7 +146,7 @@ namespace RVO
         }
 
 #if RVOCS_OUTPUT_TIME_AND_POSITIONS
-        void updateVisualization()
+        static void updateVisualization()
         {
             /* Output the current global time. */
             Console.Write(Simulator.Instance.GlobalTime);
@@ -179,8 +179,10 @@ namespace RVO
                 Simulator.Instance.SetAgentPrefVelocity(i, goalVector);
 
                 /* Perturb a little to avoid deadlocks due to perfect symmetry. */
+#pragma warning disable CA5394
                 float angle = (float)random.NextDouble() * 2.0f * (float)Math.PI;
                 float dist = (float)random.NextDouble() * 0.0001f;
+#pragma warning restore CA5394
 
                 Simulator.Instance.SetAgentPrefVelocity(i, Simulator.Instance.GetAgentPrefVelocity(i) +
                     dist * new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)));
@@ -212,7 +214,7 @@ namespace RVO
             do
             {
 #if RVOCS_OUTPUT_TIME_AND_POSITIONS
-                blocks.updateVisualization();
+                updateVisualization();
 #endif
                 blocks.setPreferredVelocities();
                 Simulator.Instance.DoStep();

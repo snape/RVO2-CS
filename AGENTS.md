@@ -51,4 +51,5 @@ RVO2-CS is a C# / .NET library for Optimal Reciprocal Collision Avoidance (2D).
 - Every new file must be [REUSE](https://reuse.software/) compliant
   (`Apache-2.0` SPDX header or `.license` sidecar).
 - Before finishing, run `pre-commit run --all-files` (or check `buildifier`,
-  `codespell`, `gersemi`, `markdownlint`, `reuse lint`).
+  `codespell`, `gersemi`, `markdownlint`, `reuse lint`) and
+  `dotnet format --verify-no-changes RVOCS.slnx`.

@@ -212,6 +212,8 @@ namespace RVO
         /// </remarks>
         public int AddObstacle(IList<Vector2> vertices)
         {
+            ArgumentNullException.ThrowIfNull(vertices);
+
             if (vertices.Count < 2)
             {
                 return -1;

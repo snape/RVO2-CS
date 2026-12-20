@@ -37,7 +37,7 @@ using System.Collections.Generic;
 namespace RVO
 {
     /// <summary>Defines an agent in the simulation.</summary>
-    internal class Agent
+    internal sealed class Agent
     {
         internal IList<KeyValuePair<float, Agent>> _agentNeighbors = new List<KeyValuePair<float, Agent>>();
         internal IList<KeyValuePair<float, Obstacle>> _obstacleNeighbors = new List<KeyValuePair<float, Obstacle>>();
@@ -45,13 +45,13 @@ namespace RVO
         internal Vector2 _position;
         internal Vector2 _prefVelocity;
         internal Vector2 _velocity;
-        internal int _id = 0;
-        internal int _maxNeighbors = 0;
-        internal float _maxSpeed = 0.0f;
-        internal float _neighborDist = 0.0f;
-        internal float _radius = 0.0f;
-        internal float _timeHorizon = 0.0f;
-        internal float _timeHorizonObst = 0.0f;
+        internal int _id;
+        internal int _maxNeighbors;
+        internal float _maxSpeed;
+        internal float _neighborDist;
+        internal float _radius;
+        internal float _timeHorizon;
+        internal float _timeHorizonObst;
 
         private Vector2 _newVelocity;
 
@@ -545,7 +545,7 @@ namespace RVO
         /// </param>
         /// <param name="result">A reference to the result of the linear program.
         /// </param>
-        private bool LinearProgram1(IList<Line> lines, int lineNo, float radius, Vector2 optVelocity, bool directionOpt, ref Vector2 result)
+        private static bool LinearProgram1(IList<Line> lines, int lineNo, float radius, Vector2 optVelocity, bool directionOpt, ref Vector2 result)
         {
             float dotProduct = lines[lineNo].Point * lines[lineNo].Direction;
             float discriminant = dotProduct * dotProduct + radius * radius - RVOMath.AbsSq(lines[lineNo].Point);
@@ -644,7 +644,7 @@ namespace RVO
         /// </param>
         /// <param name="result">A reference to the result of the linear program.
         /// </param>
-        private int LinearProgram2(IList<Line> lines, float radius, Vector2 optVelocity, bool directionOpt, out Vector2 result)
+        private static int LinearProgram2(IList<Line> lines, float radius, Vector2 optVelocity, bool directionOpt, out Vector2 result)
         {
             if (directionOpt)
             {
@@ -693,7 +693,7 @@ namespace RVO
         /// <param name="radius">The radius of the circular constraint.</param>
         /// <param name="result">A reference to the result of the linear program.
         /// </param>
-        private void LinearProgram3(IList<Line> lines, int numObstLines, int beginLine, float radius, ref Vector2 result)
+        private static void LinearProgram3(IList<Line> lines, int numObstLines, int beginLine, float radius, ref Vector2 result)
         {
             float distance = 0.0f;
 
@@ -702,7 +702,7 @@ namespace RVO
                 if (RVOMath.Det(lines[i].Direction, lines[i].Point - result) > distance)
                 {
                     /* Result does not satisfy constraint of line i. */
-                    IList<Line> projLines = new List<Line>();
+                    List<Line> projLines = new List<Line>();
                     for (int ii = 0; ii < numObstLines; ++ii)
                     {
                         projLines.Add(lines[ii]);
