@@ -51,6 +51,12 @@ indent_size = 4
 [*.cs]
 end_of_line = crlf
 indent_size = 4
+dotnet_diagnostic.CA1024.severity = none
+dotnet_diagnostic.CA1051.severity = none
+dotnet_diagnostic.CA1303.severity = none
+dotnet_diagnostic.CA1708.severity = none
+dotnet_diagnostic.CA1815.severity = none
+dotnet_diagnostic.CA2225.severity = none
 
 [.bazelignore]
 indent_size = 4

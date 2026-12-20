@@ -38,7 +38,7 @@ namespace RVO
 {
     /// <summary>Defines k-D trees for agents and static obstacles in the
     /// simulation.</summary>
-    internal class KdTree
+    internal sealed class KdTree
     {
         /// <summary>Defines a node of an agent k-D tree.</summary>
         private struct AgentTreeNode
@@ -125,7 +125,7 @@ namespace RVO
         }
 
         /// <summary>Defines a node of an obstacle k-D tree.</summary>
-        private class ObstacleTreeNode
+        private sealed class ObstacleTreeNode
         {
             internal Obstacle _obstacle;
             internal ObstacleTreeNode _left;
@@ -171,7 +171,7 @@ namespace RVO
         {
             _obstacleTree = new ObstacleTreeNode();
 
-            IList<Obstacle> obstacles = new List<Obstacle>(Simulator.Instance._obstacles.Count);
+            List<Obstacle> obstacles = new List<Obstacle>(Simulator.Instance._obstacles.Count);
 
             for (int i = 0; i < Simulator.Instance._obstacles.Count; ++i)
             {
@@ -294,7 +294,7 @@ namespace RVO
         /// <returns>An obstacle k-D tree node.</returns>
         ///
         /// <param name="obstacles">A list of obstacles.</param>
-        private ObstacleTreeNode BuildObstacleTreeRecursive(IList<Obstacle> obstacles)
+        private static ObstacleTreeNode BuildObstacleTreeRecursive(List<Obstacle> obstacles)
         {
             if (obstacles.Count == 0)
             {
@@ -359,14 +359,14 @@ namespace RVO
 
             {
                 /* Build split node. */
-                IList<Obstacle> leftObstacles = new List<Obstacle>(minLeft);
+                List<Obstacle> leftObstacles = new List<Obstacle>(minLeft);
 
                 for (int n = 0; n < minLeft; ++n)
                 {
                     leftObstacles.Add(null);
                 }
 
-                IList<Obstacle> rightObstacles = new List<Obstacle>(minRight);
+                List<Obstacle> rightObstacles = new List<Obstacle>(minRight);
 
                 for (int n = 0; n < minRight; ++n)
                 {
@@ -506,7 +506,7 @@ namespace RVO
         /// computed.</param>
         /// <param name="rangeSq">The squared range around the agent.</param>
         /// <param name="node">The current obstacle k-D node.</param>
-        private void QueryObstacleTreeRecursive(Agent agent, float rangeSq, ObstacleTreeNode node)
+        private static void QueryObstacleTreeRecursive(Agent agent, float rangeSq, ObstacleTreeNode node)
         {
             if (node is not null)
             {
@@ -549,7 +549,7 @@ namespace RVO
         /// <param name="radius">The radius within which visibility is to be
         /// tested.</param>
         /// <param name="node">The current obstacle k-D node.</param>
-        private bool QueryVisibilityRecursive(Vector2 q1, Vector2 q2, float radius, ObstacleTreeNode node)
+        private static bool QueryVisibilityRecursive(Vector2 q1, Vector2 q2, float radius, ObstacleTreeNode node)
         {
             if (node is null)
             {

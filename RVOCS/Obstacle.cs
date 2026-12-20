@@ -34,7 +34,7 @@
 namespace RVO
 {
     /// <summary>Defines static obstacles in the simulation.</summary>
-    internal class Obstacle
+    internal sealed class Obstacle
     {
 
         internal Obstacle _next;
