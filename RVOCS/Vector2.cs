@@ -69,9 +69,10 @@ namespace RVO
         /// <returns>True if this vector equals the specified vector.</returns>
         ///
         /// <param name="other">The vector to compare with this vector.</param>
+        /// <remarks>NaN components in the same position compare equal.</remarks>
         public bool Equals(Vector2 other)
         {
-            return _x == other._x && _y == other._y;
+            return _x.Equals(other._x) && _y.Equals(other._y);
         }
 
         /// <summary>Returns true if this vector equals the specified object.
@@ -101,7 +102,7 @@ namespace RVO
         /// <param name="right">The second vector.</param>
         public static bool operator ==(Vector2 left, Vector2 right)
         {
-            return left.Equals(right);
+            return left._x == right._x && left._y == right._y;
         }
 
         /// <summary>Returns true if the two vectors are not equal.</summary>
@@ -112,7 +113,7 @@ namespace RVO
         /// <param name="right">The second vector.</param>
         public static bool operator !=(Vector2 left, Vector2 right)
         {
-            return !left.Equals(right);
+            return !(left == right);
         }
 
         /// <summary>Gets the x-coordinate of this two-dimensional vector.
