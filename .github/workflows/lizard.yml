@@ -101,5 +101,5 @@ jobs:
         shell: bash
       - name: lizard
         run: |
-          uvx lizard==1.26.1 --warnings_only --CCN 57 RVOCS/ Blocks/ Circle/
+          uvx lizard==1.26.3 --warnings_only --CCN 57 RVOCS/ Blocks/ Circle/
         shell: bash
