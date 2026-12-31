@@ -134,12 +134,8 @@ jobs:
           dotnet tool install --global dotnet-coverage \
             || (sleep 15; dotnet tool install --global dotnet-coverage)
           export PATH="${PATH}:${HOME}/.dotnet/tools"
-          dotnet-coverage collect -f cobertura -o blocks.coverage.xml \
-            "dotnet run --configuration Debug --no-build --project Blocks/Blocks.csproj"
-          dotnet-coverage collect -f cobertura -o circle.coverage.xml \
-            "dotnet run --configuration Debug --no-build --project Circle/Circle.csproj"
-          dotnet-coverage merge -f cobertura -o coverage.xml \
-            blocks.coverage.xml circle.coverage.xml
+          dotnet-coverage collect -f cobertura -o coverage.xml \
+            "dotnet test --configuration Debug --no-build --logger junit;LogFilePath=test-results.junit.xml RVOCS.Tests/RVOCS.Tests.csproj"
         shell: bash
       - name: upload
         uses: actions/upload-artifact@v7.0.2
@@ -148,6 +144,14 @@ jobs:
           path: coverage.xml
           retention-days: 7
           if-no-files-found: ignore
+      - name: upload test results
+        if: >-
+          !cancelled() && (github.event_name == 'push' ||
+          github.event.pull_request.head.repo.full_name == github.repository)
+        uses: codecov/test-results-action@v1.2.1
+        with:
+          files: test-results.junit.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
       - name: upload to codecov
         if: >-
           github.event_name == 'push' ||

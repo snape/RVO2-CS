@@ -48,3 +48,4 @@ coverage:
 ignore:
   - Blocks
   - Circle
+  - RVOCS.Tests

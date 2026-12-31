@@ -2,4 +2,5 @@
   <Project Path="Blocks/Blocks.csproj" />
   <Project Path="Circle/Circle.csproj" />
   <Project Path="RVOCS/RVOCS.csproj" />
+  <Project Path="RVOCS.Tests/RVOCS.Tests.csproj" />
 </Solution>
